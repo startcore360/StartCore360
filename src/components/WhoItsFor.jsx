@@ -1,5 +1,7 @@
-import { useRef, useEffect, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import Shapes from "../design-system/Shapes";
+import { Drift, Watermark, Rise } from "../design-system/Parallax";
 import { Lightbulb, Store, Rocket, User } from "lucide-react";
 
 const PROFILES = [
@@ -14,6 +16,7 @@ const PROFILES = [
       "Ongoing support",
     ],
     icon: Lightbulb,
+    tone: "bg-[#ffd94f] text-[#111110]",
   },
   {
     tag: "Business Growth",
@@ -26,6 +29,7 @@ const PROFILES = [
       "Social setup",
     ],
     icon: Store,
+    tone: "bg-[#ffd94f] text-[#111110]",
   },
   {
     tag: "Product Stage",
@@ -38,6 +42,7 @@ const PROFILES = [
       "Growth base",
     ],
     icon: Rocket,
+    tone: "bg-[#ffd94f] text-[#111110]",
   },
   {
     tag: "Solo Journey",
@@ -50,57 +55,11 @@ const PROFILES = [
       "Long-term support",
     ],
     icon: User,
+    tone: "bg-[#ffd94f] text-[#111110]",
   },
 ];
 
-const container = {
-  hidden: { opacity: 1 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const card = {
-  hidden: {
-    opacity: 0,
-    y: 50,
-    scale: 0.96,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.7,
-      ease: [0.25, 0.1, 0.25, 1],
-    },
-  },
-};
-
-const headerAnim = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.25, 0.1, 0.25, 1],
-    },
-  },
-};
-
 const WhoItsFor = () => {
-  const sectionRef = useRef(null);
-
-  const isInView = useInView(sectionRef, {
-    once: true,
-    amount: 0.1, // ✅ FIXED for mobile
-  });
-
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -112,29 +71,24 @@ const WhoItsFor = () => {
 
   return (
     <section
-      ref={sectionRef}
       id="who-its-for"
-      className="relative bg-gradient-to-b from-white via-slate-50/50 to-white pt-20 pb-15  sm:pb-36 px-4 overflow-hidden -mt-40 -mb-30"
+      className="relative pt-20 sm:pt-24 pb-16 px-4 overflow-hidden"
     >
-      {/* Background glows */}
-      <div className="absolute top-20 left-0 w-72 h-72 bg-yellow-100/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-20 right-0 w-96 h-96 bg-slate-100/50 rounded-full blur-3xl pointer-events-none" />
+
+      <Shapes />
+
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
-        <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={headerAnim}
-          className="text-center max-w-3xl mx-auto mb-24"
-        >
-          <span className="inline-block mb-6 py-1.5 px-4 rounded-full bg-yellow-100/80 text-yellow-700 text-sm font-semibold border border-yellow-200/50">
-            WHO IT'S FOR
+        <Drift distance={16} reserve={false} className="mb-6">
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="inline-block mb-5 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-yellow-600">
+            Who it's for
           </span>
 
           <h2 className="text-4xl sm:text-5xl font-black text-slate-900 mb-6">
             Who Start Core 360{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-amber-500">
+            <span className="accent-word">
               Is Built For
             </span>
           </h2>
@@ -145,23 +99,21 @@ const WhoItsFor = () => {
           </p>
 
           <div className="mt-6 flex justify-center">
-            <span className="h-[2px] w-20 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full" />
           </div>
-        </motion.div>
+        </div>
+        </Drift>
+
+        <Watermark text="Founders" />
 
         {/* Cards */}
-        <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={container}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+        <div
+          className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
         >
           {PROFILES.map((p, i) => {
             const Icon = p.icon;
             return (
+              <Rise key={i} index={i}>
               <motion.div
-                key={i}
-                variants={card}
                 whileHover={
                   !isMobile
                     ? {
@@ -176,21 +128,22 @@ const WhoItsFor = () => {
                   group
                   rounded-2xl
                   border border-slate-200
-                  bg-white
+                  glass-card
                   p-6 sm:p-7
                   shadow-sm
                   hover:shadow-xl
                   transition-shadow duration-300
                   relative
                   overflow-hidden
+                  h-full
                 "
               >
                 {/* Card hover effect background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white to-yellow-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-yellow-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center mb-5 group-hover:bg-yellow-200 transition-colors duration-300">
-                    <Icon className="w-6 h-6 text-yellow-600" />
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${p.tone}`}>
+                    <Icon className="w-6 h-6" />
                   </div>
 
                   <p className="text-sm font-medium text-yellow-600 mb-1">
@@ -207,25 +160,18 @@ const WhoItsFor = () => {
 
                   <ul className="space-y-2 text-sm text-slate-700">
                     {p.points.map((pt, idx) => (
-                      <motion.li
-                        key={idx}
-                        className="flex items-center gap-2"
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
-                        transition={{
-                          delay: 0.2 + i * 0.12 + idx * 0.05,
-                        }}
-                      >
+                      <li key={idx} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
                         {pt}
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
                 </div>
               </motion.div>
+              </Rise>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Mobile hint */}
       </div>

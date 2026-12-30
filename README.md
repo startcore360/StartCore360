@@ -1,16 +1,20 @@
-# React + Vite
+# Start Core 360
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website for Start Core 360, built with React, Vite, Tailwind CSS and Framer Motion.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `npm install` to set up
+- `npm run dev` to work locally
+- `npm run check` to run the lint, tests and build
+- `npm run preview` to view the built site
 
-## React Compiler
+## Where to change things
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Brand colours: `src/index.css`
+- Services: `src/components/services.js`
+- Chat answers: `src/chatAnswers.js` (keep `src/components/Faq.jsx` in step)
+- Email settings: `src/sendEmail.js`
+- Privacy policy: `public/privacy.html`
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+In the EmailJS dashboard, restrict sending to the live domain.

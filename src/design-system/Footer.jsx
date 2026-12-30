@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import logo from "../assets/Logo/logo.webp";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -37,31 +38,31 @@ const Footer = () => {
 
   return (
     <footer
-      className="relative bg-gradient-to-b from-slate-900 to-slate-950 text-slate-300 px-4 pt-20 pb-8 overflow-hidden"
+      className="keep-colors relative bg-slate-900 text-slate-300 px-4 pt-16 pb-8 overflow-hidden"
       role="contentinfo"
     >
-      {/* Premium Background Effects */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-slate-700/20 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Top Grid */}
-        <div className="grid gap-14 md:grid-cols-4 mb-16">
+        <div className="grid gap-12 md:grid-cols-[2fr_1fr_1.4fr] mb-14">
           {/* Brand */}
-          <motion.div
-            className="md:col-span-1"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
+            className="max-w-md"
           >
             <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
+              <img src={logo} alt="" width="40" height="40" loading="lazy" className="w-10 h-10 rounded-full bg-[#fff]" />
               Start Core 360
             </h3>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm mb-6 text-body">
               We help founders turn ideas into real, working startups through
               structured execution, thoughtful design, and long-term support.
             </p>
+
+            <a
+              href="mailto:start.core.360@gmail.com"
+              className="inline-block mb-6 text-sm text-slate-300 underline hover:text-white focus:outline-none focus:text-yellow-400"
+            >
+              start.core.360@gmail.com
+            </a>
 
             {/* Social */}
             <div className="flex items-center gap-3">
@@ -94,23 +95,22 @@ const Footer = () => {
                 </motion.a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Navigate */}
-          <motion.nav
+          <nav
             aria-label="Footer navigation"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
           >
-            <h4 className="text-sm font-semibold text-white mb-5 uppercase tracking-wide">
+            <h3 className="text-sm font-semibold text-white mb-5 uppercase tracking-wide">
               Navigate
-            </h4>
+            </h3>
             <ul className="space-y-3 text-sm">
               {[
                 { label: "Home", id: "home" },
+                { label: "What we do", id: "how-it-works" },
+                { label: "Who it's for", id: "who-its-for" },
                 { label: "Services", id: "services" },
+                { label: "Questions", id: "faq" },
                 { label: "Start Your Startup", id: "contact" },
               ].map((item) => (
                 <li key={item.id}>
@@ -126,66 +126,14 @@ const Footer = () => {
                   </button>
                 </li>
               ))}
-              {/* <li>
-                <a
-                  href="/blog"
-                  className="hover:text-white transition-colors cursor-pointer block focus:outline-none focus:text-yellow-400 underline-animate"
-                >
-                  Blog
-                </a>
-              </li> */}
             </ul>
-          </motion.nav>
-
-          {/* Resources */}
-          <motion.nav
-            aria-label="Resources navigation"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <h4 className="text-sm font-semibold text-white mb-5 uppercase tracking-wide">
-              Resources
-            </h4>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <button
-                  onClick={() => scrollToSection("how-it-works")}
-                  className="hover:text-white transition-colors cursor-pointer text-left focus:outline-none focus:text-yellow-400 underline-animate"
-                >
-                  Process
-                </button>
-              </li>
-              <li>
-                <a
-                  href="/case-studies"
-                  className="hover:text-white transition-colors cursor-pointer block focus:outline-none focus:text-yellow-400 underline-animate"
-                >
-                  Case Studies
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/faq"
-                  className="hover:text-white transition-colors cursor-pointer block focus:outline-none focus:text-yellow-400 underline-animate"
-                >
-                  FAQs
-                </a>
-              </li>
-            </ul>
-          </motion.nav>
+          </nav>
 
           {/* Get Started */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
-            <h4 className="text-sm font-semibold text-white mb-5 uppercase tracking-wide">
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-5 uppercase tracking-wide">
               Get Started
-            </h4>
+            </h3>
             <p className="text-sm text-slate-400 mb-6 max-w-sm leading-relaxed text-body">
               If you're ready to build something properly, start by telling us
               about your idea.
@@ -199,7 +147,7 @@ const Footer = () => {
                 items-center
                 justify-center
                 rounded-full
-                bg-gradient-to-r from-yellow-400 to-yellow-500
+                bg-yellow-400
                 px-6
                 py-3
                 text-sm
@@ -211,47 +159,27 @@ const Footer = () => {
                 focus:ring-4
                 focus:ring-yellow-400/30
               "
-              aria-label="Navigate to contact form"
             >
               Start Your Startup
-              <svg
-                className="w-4 h-4 ml-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
             </motion.button>
-          </motion.div>
+          </div>
         </div>
 
         {/* Divider */}
         <div
-          className="h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-6"
+          className="h-px bg-slate-700 mb-6"
           role="separator"
         />
 
         {/* Bottom */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {currentYear} Start Core 360. All rights reserved.</p>
           <div className="flex gap-6">
             <a
-              href="/privacy"
+              href="/privacy.html"
               className="hover:text-slate-300 transition-colors cursor-pointer focus:outline-none focus:text-yellow-400"
             >
               Privacy Policy
-            </a>
-            <a
-              href="/terms"
-              className="hover:text-slate-300 transition-colors cursor-pointer focus:outline-none focus:text-yellow-400"
-            >
-              Terms of Service
             </a>
           </div>
         </div>

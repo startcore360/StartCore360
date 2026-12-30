@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background options</title>
+<style>
+  :root { --bg:#fdfdfb; --ink:#111110; --sub:#55554f; --card:#fff; --line:rgb(17 17 16/.09); --glow:rgb(255 217 79/.22); --acc:#b58900; --ring:rgb(181 137 0/.22); }
+  body.dark { --bg:#0a0a0a; --ink:#f4f4ef; --sub:#b5b5ad; --card:#161615; --line:rgb(255 255 255/.075); --glow:rgb(255 217 79/.1); --acc:#ffd94f; --ring:rgb(255 217 79/.18); }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; min-height:100vh; overflow:hidden; }
+  .layer { position:fixed; inset:0; pointer-events:none; display:none; }
+  #glow { display:block; background:radial-gradient(38% 34% at 12% 14%,var(--glow),transparent 70%),radial-gradient(40% 38% at 90% 80%,var(--glow),transparent 70%); }
+  .boxes { background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:56px 56px; }
+  body[data-o="1"] #b1, body[data-o="2"] #b1, body[data-o="2"] #spot, body[data-o="3"] #dots, body[data-o="4"] #rings { display:block; }
+  #spot { --x:50%; --y:40%; background-image:linear-gradient(var(--acc) 1px,transparent 1px),linear-gradient(90deg,var(--acc) 1px,transparent 1px); background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(220px circle at var(--x) var(--y),#000,transparent); mask-image:radial-gradient(220px circle at var(--x) var(--y),#000,transparent); }
+  #dots { background-image:radial-gradient(circle,var(--ring) 1.5px,transparent 2px); background-size:26px 26px; }
+  #rings { background:repeating-radial-gradient(circle at 50% 38%,transparent 0 89px,var(--ring) 90px 91px); -webkit-mask-image:radial-gradient(70% 70% at 50% 38%,#000 30%,transparent); mask-image:radial-gradient(70% 70% at 50% 38%,#000 30%,transparent); }
+  header { position:relative; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:18px; }
+  button { font:600 14px inherit; font-family:inherit; padding:10px 16px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  button[aria-pressed="true"] { background:#ffd94f; color:#111110; border-color:#ffd94f; }
+  main { position:relative; text-align:center; padding:7vh 20px; }
+  h1 { font-size:clamp(30px,5.5vw,64px); font-weight:900; line-height:1.2; }
+  h1 span { color:var(--acc); }
+  p { color:var(--sub); max-width:640px; margin:18px auto 0; line-height:1.6; }
+  .cards { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:44px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; width:230px; text-align:left; font-weight:700; }
+  .card i { display:block; width:36px; height:36px; border-radius:10px; background:#ffd94f; margin-bottom:12px; }
+  #note { font-weight:600; color:var(--ink); }
+</style>
+</head>
+<body data-o="1">
+<div class="layer" id="glow"></div><div class="layer boxes" id="b1"></div><div class="layer" id="spot"></div><div class="layer" id="dots"></div><div class="layer" id="rings"></div>
+<header>
+  <button data-n="1" aria-pressed="true">Now: boxes</button>
+  <button data-n="2">1. Boxes light up</button>
+  <button data-n="3">2. Dots</button>
+  <button data-n="4">3. 360° circles</button>
+  <button id="theme">Light / Dark</button>
+</header>
+<main>
+  <h1>We Launch<br>Startups with <span>360° Support</span></h1>
+  <p id="note"></p>
+  <div class="cards"><div class="card"><i></i>Branding &amp; Identity</div><div class="card"><i></i>Website &amp; Ecommerce</div><div class="card"><i></i>Content &amp; Social</div></div>
+</main>
+<script>
+  const notes = { 1:"What your site has today.", 2:"Move your mouse: the boxes near it turn yellow.", 3:"Quiet dots instead of lines.", 4:"Large faint circles behind the heading." };
+  const show = n => {
+    document.body.dataset.o = n; note.textContent = notes[n];
+    document.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", b.dataset.n == n));
+  };
+  document.querySelectorAll("[data-n]").forEach(b => b.onclick = () => show(b.dataset.n));
+  theme.onclick = () => document.body.classList.toggle("dark");
+  addEventListener("pointermove", e => { spot.style.setProperty("--x", e.clientX + "px"); spot.style.setProperty("--y", e.clientY + "px"); });
+  const q = new URLSearchParams(location.search);
+  if (q.has("dark")) document.body.classList.add("dark");
+  show(q.get("o") || 1);
+</script>
+</body>
+</html>

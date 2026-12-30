@@ -1,0 +1,505 @@
+// ---------------------------------------------------------------------------
+// SEVEN STEP VERSION, kept for reference
+// ---------------------------------------------------------------------------
+// import { useRef, useState } from "react";
+// import {
+//   motion,
+//   useMotionValueEvent,
+//   useReducedMotion,
+//   useScroll,
+//   useTransform,
+// } from "framer-motion";
+// import BuildStage from "./BuildStage";
+// import { SERVICES } from "./services";
+//
+// /* An example story, told one chapter per screen of scrolling */
+// const CHAPTERS = [
+//   {
+//     name: "Idea",
+//     title: "Meet Meera.",
+//     description:
+//       "She bakes bread her friends can't stop talking about. But nobody else can find it, or order it.",
+//     items: [],
+//   },
+//   {
+//     name: "Plan",
+//     title: "First, we listen.",
+//     description:
+//       "Who is the bread for? How will it reach them? What should this become? We turn the idea into a clear plan.",
+//     items: ["Idea", "Audience", "Business model", "Goal"],
+//   },
+//   {
+//     name: "Brand",
+//     title: "Then it gets a name.",
+//     description:
+//       "Meera's kitchen becomes Morrow Bakes, with a mark, colours and a voice that stay the same everywhere.",
+//     items: SERVICES.brand.outcomes,
+//     service: SERVICES.brand,
+//   },
+//   {
+//     name: "Website",
+//     title: "Now there's a front door.",
+//     description:
+//       "We design and build a website where people can see the bread, trust the baker and place an order.",
+//     items: SERVICES.website.outcomes,
+//     service: SERVICES.website,
+//   },
+//   {
+//     name: "Content",
+//     title: "People start to find her.",
+//     description:
+//       "Social pages, search and messages line up, so the same bakery shows up wherever people look.",
+//     items: SERVICES.content.outcomes,
+//     service: SERVICES.content,
+//   },
+//   {
+//     name: "Launch",
+//     title: "Opening day.",
+//     description:
+//       "The orders have somewhere to land. We stay on after launch with updates and improvements as it grows.",
+//     items: SERVICES.growth.outcomes,
+//     service: SERVICES.growth,
+//   },
+//   {
+//     name: "Yours",
+//     title: "Your story is next.",
+//     description:
+//       "Meera is an example. Your idea is real. Tell us about it, and we'll take the first step together.",
+//     items: [],
+//   },
+// ];
+//
+// const LAST = CHAPTERS.length - 1;
+//
+// /* One accent per chapter, so each part of the story feels distinct */
+// const ACCENTS = [
+//   "#f7c92b",
+//   "#f7c92b",
+//   "#ffd94f",
+//   "#f7c92b",
+//   "#f7c92b",
+//   "#f7c92b",
+//   "#f7c92b",
+// ];
+//
+// const goToContact = () =>
+//   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+//
+// /*
+//   The screen stays put while the page scrolls: the words change step by step and
+//   the drawing keeps building with every movement.
+// */
+// const WhatWeDoSection = () => {
+//   const ref = useRef(null);
+//   const [active, setActive] = useState(0);
+//   const reduceMotion = useReducedMotion();
+//   const { scrollYProgress } = useScroll({
+//     target: ref,
+//     offset: ["start start", "end end"],
+//   });
+//
+//   // -1 is the opening chapter, 0 the plan; whole steps if motion is reduced
+//   const progress = useTransform(
+//     scrollYProgress,
+//     (v) => (reduceMotion ? Math.round(v * LAST) : v * LAST) - 1
+//   );
+//
+//   useMotionValueEvent(scrollYProgress, "change", (v) =>
+//     setActive(Math.round(v * LAST))
+//   );
+//
+//   return (
+//     <section
+//       id="how-it-works"
+//       ref={ref}
+//       aria-labelledby="how-it-works-heading"
+//       style={{ height: `${CHAPTERS.length * 90}svh` }}
+//       className="relative bg-slate-50/50"
+//     >
+//       <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-between pt-28 sm:pt-32 pb-4">
+//         <header className="w-full max-w-7xl mx-auto px-6">
+//           <h2
+//             id="how-it-works-heading"
+//             className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900"
+//           >
+//             What we <span className="accent-word">do</span>
+//           </h2>
+//           <p className="text-xs sm:text-base text-slate-600">
+//             Follow one example startup, from idea to launch. Scroll to read the
+//             story.
+//           </p>
+//         </header>
+//
+//         <div className="w-full max-w-7xl mx-auto px-6 grid lg:grid-cols-[2fr_3fr] gap-4 lg:gap-16 items-center flex-1 min-h-0 content-center">
+//           {/* All steps share one cell, so the height never jumps */}
+//           <ol className="grid">
+//             {CHAPTERS.map((chapter, i) => (
+//               <li
+//                 key={chapter.name}
+//                 className={`[grid-area:1/1] transition duration-300 ${
+//                   i === active
+//                     ? "opacity-100 translate-y-0"
+//                     : `opacity-0 pointer-events-none ${
+//                         i < active ? "-translate-y-6" : "translate-y-6"
+//                       }`
+//                 }`}
+//               >
+//                 <p className="flex items-center gap-3 mb-3 sm:mb-5 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-yellow-600">
+//                   {String(i + 1).padStart(2, "0")}
+//                   <span className="w-10 h-px bg-yellow-400" />
+//                   {chapter.service ? chapter.service.title : chapter.name}
+//                 </p>
+//                 <h3 className="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight text-slate-900">
+//                   {chapter.title}
+//                 </h3>
+//                 <p className="mt-3 sm:mt-5 text-sm sm:text-lg text-slate-600 max-w-xl">
+//                   {chapter.description}
+//                 </p>
+//                 {chapter.service && (
+//                   <a
+//                     href={`#${chapter.service.id}`}
+//                     tabIndex={i === active ? 0 : -1}
+//                     className="mt-4 inline-block text-sm font-semibold text-slate-900 hover:text-yellow-600"
+//                   >
+//                     See what's included →
+//                   </a>
+//                 )}
+//                 {i === LAST && (
+//                   <button
+//                     type="button"
+//                     onClick={goToContact}
+//                     tabIndex={i === active ? 0 : -1}
+//                     className="mt-5 rounded-full bg-yellow-500 px-7 py-3 text-base font-bold text-[#111110] cursor-pointer hover:bg-yellow-400 focus-visible:ring-4 focus-visible:ring-yellow-300"
+//                   >
+//                     Start your story
+//                   </button>
+//                 )}
+//                 <ul className="mt-3 sm:mt-6 flex flex-wrap gap-2 [@media(max-height:700px)]:hidden">
+//                   {chapter.items.map((item) => (
+//                     <li
+//                       key={item}
+//                       className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 shadow-sm"
+//                     >
+//                       {item}
+//                     </li>
+//                   ))}
+//                 </ul>
+//               </li>
+//             ))}
+//           </ol>
+//
+//           <div className="w-full max-w-[min(100%,48svh)] lg:max-w-[min(100%,78svh)] mx-auto">
+//             <BuildStage progress={progress} />
+//             <p className="mt-2 text-center text-xs text-slate-500">
+//               An example story, not a client.{" "}
+//               <button
+//                 type="button"
+//                 onClick={goToContact}
+//                 className="underline cursor-pointer hover:text-slate-900"
+//               >
+//                 Skip to contact
+//               </button>
+//             </p>
+//           </div>
+//         </div>
+//
+//         {/* Where you are */}
+//         <div
+//           aria-hidden="true"
+//           className="w-full max-w-7xl mx-auto px-6 mt-3 pr-24 sm:pr-6 grid grid-cols-7 gap-1 sm:gap-2"
+//         >
+//           {CHAPTERS.map((chapter, i) => (
+//             <div key={chapter.name}>
+//               <div
+//                 className="h-1 rounded-full transition-colors bg-slate-200"
+//                 style={i <= active ? { background: ACCENTS[i] } : undefined}
+//               />
+//               <p
+//                 className={`hidden sm:block mt-2 text-xs font-semibold ${
+//                   i === active ? "text-slate-900" : "text-slate-500"
+//                 }`}
+//               >
+//                 {chapter.name}
+//               </p>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//     </section>
+//   );
+// };
+//
+// export default WhatWeDoSection;
+
+// ---------------------------------------------------------------------------
+// LATER DESIGN THAT WAS NOT CHOSEN, kept for reference
+// ---------------------------------------------------------------------------
+// import { useRef, useState } from "react";
+// import {
+//   motion,
+//   useMotionValueEvent,
+//   useReducedMotion,
+//   useScroll,
+//   useTransform,
+// } from "framer-motion";
+// import logo from "../assets/Logo/logo.webp";
+// import { SERVICES } from "./services";
+//
+// /*
+//   How a project moves, in five steps, around a 360° ring that closes at launch.
+//   The section is black in both themes, so it uses fixed colours.
+// */
+// const CHAPTERS = [
+//   {
+//     name: "Idea",
+//     title: "You bring the idea.",
+//     description:
+//       "A first conversation about what you want to build. An idea is enough to begin.",
+//     items: ["Your idea", "Your goals", "Your expectations"],
+//   },
+//   {
+//     name: "Plan",
+//     title: "First, we listen.",
+//     description: "We turn the idea into a clear plan before anything is designed.",
+//     items: ["Idea", "Audience", "Business model", "Goal"],
+//   },
+//   {
+//     name: "Brand",
+//     title: "We build your brand.",
+//     description:
+//       "One clear identity, used consistently everywhere your business appears.",
+//     items: SERVICES.brand.outcomes,
+//   },
+//   {
+//     name: "Website",
+//     title: "We build your website.",
+//     description:
+//       "A fast site where customers can understand you, trust you and act.",
+//     items: SERVICES.website.outcomes,
+//   },
+//   {
+//     name: "Launch",
+//     title: "We launch and grow with you.",
+//     description: "Content brings people in, and we stay on after launch.",
+//     items: [...SERVICES.content.outcomes, ...SERVICES.growth.outcomes],
+//   },
+// ];
+//
+// const LAST = CHAPTERS.length - 1;
+// const number = (i) => String(i + 1).padStart(2, "0");
+//
+// /* Where step i sits on the ring, as percentages of its box */
+// const point = (i, radius) => {
+//   const angle = ((i * 72 - 90) * Math.PI) / 180;
+//   return { left: `${50 + radius * Math.cos(angle)}%`, top: `${50 + radius * Math.sin(angle)}%` };
+// };
+//
+// const goToContact = () =>
+//   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+//
+// const StepText = ({ chapter, index, focusable = true }) => (
+//   <>
+//     <p className="flex items-center gap-4 text-sm font-semibold tracking-[0.25em] uppercase text-[#ffd94f]">
+//       {number(index)}
+//       <span className="h-px w-12 bg-[#ffd94f]/50" />
+//       {chapter.name}
+//     </p>
+//     <h3 className="mt-5 text-3xl sm:text-4xl xl:text-5xl font-bold leading-[1.1] tracking-tight text-[#f7f7f2]">
+//       {chapter.title}
+//     </h3>
+//     <p className="mt-4 text-base lg:text-lg leading-relaxed text-[#b4b4ac] max-w-lg">
+//       {chapter.description}
+//     </p>
+//     <ul className="mt-7 grid sm:grid-cols-2 gap-x-8 max-w-xl">
+//       {chapter.items.map((item) => (
+//         <li key={item} className="border-t border-white/10 py-2.5 [@media(max-height:760px)]:py-1.5 text-sm text-[#dcdcd4]">
+//           {item}
+//         </li>
+//       ))}
+//     </ul>
+//     {index === LAST && (
+//       <button
+//         type="button"
+//         onClick={goToContact}
+//         tabIndex={focusable ? 0 : -1}
+//         className="mt-6 rounded-full bg-[#ffd94f] hover:bg-[#f7c92b] px-8 py-3 text-sm font-bold text-[#111110] cursor-pointer focus-visible:ring-4 focus-visible:ring-yellow-300"
+//       >
+//         Start your startup
+//       </button>
+//     )}
+//   </>
+// );
+//
+// const Ring = ({ active, arc, turn, onSelect }) => (
+//   <div className="relative w-full aspect-square">
+//     <span
+//       aria-hidden="true"
+//       className="absolute inset-[12%] rounded-full"
+//       style={{ background: "radial-gradient(closest-side,rgb(255 217 79 / 0.16),transparent)" }}
+//     />
+//     {/* Fine tick marks that turn with the scroll */}
+//     <motion.svg viewBox="0 0 100 100" style={{ rotate: turn }} className="absolute inset-0" aria-hidden="true">
+//       <circle cx="50" cy="50" r="46" fill="none" stroke="#fff" strokeOpacity="0.14" strokeWidth="1.6" strokeDasharray="0.15 1.458" />
+//     </motion.svg>
+//     <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden="true">
+//       <circle cx="50" cy="50" r="37" fill="none" stroke="#fff" strokeOpacity="0.12" strokeWidth="0.3" />
+//       <circle cx="50" cy="50" r="26" fill="none" stroke="#fff" strokeOpacity="0.07" strokeWidth="0.3" />
+//       <motion.circle cx="50" cy="50" r="37" fill="none" stroke="#ffd94f" strokeWidth="0.7" strokeLinecap="round" style={{ pathLength: arc }} />
+//     </svg>
+//
+//     <img
+//       src={logo}
+//       alt="Start Core 360"
+//       className="absolute left-1/2 top-1/2 w-[40%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#fff] shadow-[0_30px_80px_rgba(0,0,0,0.7)]"
+//     />
+//
+//     {CHAPTERS.map((chapter, i) => (
+//       <button
+//         key={chapter.name}
+//         type="button"
+//         onClick={() => onSelect(i)}
+//         aria-current={i === active ? "step" : undefined}
+//         aria-label={`Step ${i + 1}: ${chapter.name}`}
+//         style={point(i, 37)}
+//         className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:ring-4 focus-visible:ring-yellow-300"
+//       >
+//         <span
+//           className={`flex items-center justify-center w-11 h-11 rounded-full border text-xs font-bold transition duration-500 ${
+//             i === active
+//               ? "scale-125 border-[#ffd94f] bg-[#ffd94f] text-[#111110] shadow-[0_0_30px_rgba(255,217,79,0.55)]"
+//               : i < active
+//                 ? "border-[#ffd94f] bg-[#0b0b0a] text-[#ffd94f]"
+//                 : "border-white/20 bg-[#0b0b0a] text-[#8f8f88]"
+//           }`}
+//         >
+//           {number(i)}
+//         </span>
+//         <span
+//           className={`absolute left-1/2 top-full mt-2.5 -translate-x-1/2 text-xs font-semibold tracking-widest uppercase ${
+//             i === active ? "text-[#f7f7f2]" : "text-[#8f8f88]"
+//           }`}
+//         >
+//           {chapter.name}
+//         </span>
+//       </button>
+//     ))}
+//   </div>
+// );
+//
+// const WhatWeDoSection = () => {
+//   const ref = useRef(null);
+//   const [active, setActive] = useState(0);
+//   const reduceMotion = useReducedMotion();
+//   const { scrollYProgress } = useScroll({
+//     target: ref,
+//     offset: ["start start", "end end"],
+//   });
+//
+//   const position = useTransform(scrollYProgress, (v) =>
+//     reduceMotion ? Math.round(v * LAST) : v * LAST
+//   );
+//   // Reaches each marker on its step, and closes the circle on the last
+//   const arc = useTransform(position, [0, 3, 4], [0.001, 0.6, 1]);
+//   const turn = useTransform(position, (p) => (reduceMotion ? 0 : p * 18));
+//   const numberY = useTransform(position, (p) => (reduceMotion ? 0 : (2 - p) * 60));
+//
+//   useMotionValueEvent(scrollYProgress, "change", (v) =>
+//     setActive(Math.min(LAST, Math.max(0, Math.round(v * LAST))))
+//   );
+//
+//   const goToStep = (i) => {
+//     const el = ref.current;
+//     const top = el.getBoundingClientRect().top + window.scrollY;
+//     window.scrollTo({
+//       top: top + (i / LAST) * (el.offsetHeight - window.innerHeight),
+//       behavior: reduceMotion ? "auto" : "smooth",
+//     });
+//   };
+//
+//   const header = (
+//     <header className="text-center px-6">
+//       <h2
+//         id="how-it-works-heading"
+//         className="text-3xl lg:text-4xl font-bold tracking-tight text-[#f7f7f2]"
+//       >
+//         What we <span className="text-[#ffd94f]">do</span>
+//       </h2>
+//       <p className="mt-2 text-sm sm:text-base text-[#9c9c94]">
+//         From your first idea to a launched, growing business.
+//       </p>
+//     </header>
+//   );
+//
+//   return (
+//     <section id="how-it-works" aria-labelledby="how-it-works-heading" className="bg-[#0b0b0a]">
+//       {/* Narrower screens */}
+//       <div className="lg:hidden px-5 py-16">
+//         {header}
+//         <img src={logo} alt="Start Core 360" className="w-28 h-28 mx-auto mt-8 rounded-full bg-[#fff]" />
+//         {CHAPTERS.map((chapter, i) => (
+//           <motion.article
+//             key={chapter.name}
+//             initial={{ opacity: 0, y: 30 }}
+//             whileInView={{ opacity: 1, y: 0 }}
+//             viewport={{ once: true, margin: "-60px" }}
+//             transition={{ duration: 0.5 }}
+//             className="max-w-xl mx-auto mt-14"
+//           >
+//             <StepText chapter={chapter} index={i} />
+//           </motion.article>
+//         ))}
+//       </div>
+//
+//       {/* Wide screens: the view stays put while scrolling moves round the ring */}
+//       <div ref={ref} style={{ height: `${CHAPTERS.length * 90}svh` }} className="relative hidden lg:block">
+//         <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col pt-28 pb-6">
+//           <motion.span
+//             aria-hidden="true"
+//             style={{ y: numberY }}
+//             className="absolute -left-4 top-1/4 text-[34vw] font-black leading-none text-white/[0.025] select-none pointer-events-none"
+//           >
+//             {number(active)}
+//           </motion.span>
+//
+//           {header}
+//
+//           <div className="relative flex-1 min-h-0 w-full max-w-7xl mx-auto px-8 grid grid-cols-2 gap-16 items-center">
+//             {/* All steps share one cell, so the height never jumps */}
+//             <ol className="grid">
+//               {CHAPTERS.map((chapter, i) => (
+//                 <li
+//                   key={chapter.name}
+//                   className={`[grid-area:1/1] self-center transition duration-500 ${
+//                     i === active
+//                       ? "opacity-100 translate-y-0"
+//                       : `opacity-0 pointer-events-none ${i < active ? "-translate-y-8" : "translate-y-8"}`
+//                   }`}
+//                 >
+//                   <StepText chapter={chapter} index={i} focusable={i === active} />
+//                 </li>
+//               ))}
+//             </ol>
+//
+//             <nav aria-label="Story steps" className="w-full max-w-[min(100%,66svh)] mx-auto">
+//               <Ring active={active} arc={arc} turn={turn} onSelect={goToStep} />
+//             </nav>
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// };
+//
+// export default WhatWeDoSection;
+
+// Earlier pill list, kept for reference
+//                 <ul className="mt-3 sm:mt-6 flex flex-wrap gap-2 [@media(max-height:700px)]:hidden">
+//                   {chapter.items.map((item) => (
+//                     <li
+//                       key={item}
+//                       className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 shadow-sm"
+//                     >
+//                       {item}
+//                     </li>
+//                   ))}
+//                 </ul>

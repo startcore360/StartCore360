@@ -2,35 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#111110" />
 
-    <link rel="icon" type="image/webp" href="./logo.webp" />
-    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Start Core 360 helps startups build, design, launch, and scale with complete 360° digital and growth support."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"
-      onload="this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <meta name="description" content="Start Core 360 is a startup studio that plans, brands, builds and launches: branding, websites, e-commerce, content and ongoing growth support." />
+    <link rel="canonical" href="https://startcore360.vercel.app/" />
 
-    <title>Start Core 360</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Start Core 360" />
+    <meta property="og:title" content="Start Core 360 | Startup branding, websites and launch" />
+    <meta property="og:description" content="Start Core 360 is a startup studio that plans, brands, builds and launches: branding, websites, e-commerce, content and ongoing growth support." />
+    <meta property="og:url" content="https://startcore360.vercel.app/" />
+    <meta property="og:image" content="https://startcore360.vercel.app/logo.png" />
+    <meta property="og:image:alt" content="Start Core 360 logo" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Start Core 360 | Startup branding, websites and launch" />
+    <meta name="twitter:description" content="Start Core 360 is a startup studio that plans, brands, builds and launches: branding, websites, e-commerce, content and ongoing growth support." />
+    <meta name="twitter:image" content="https://startcore360.vercel.app/logo.png" />
+
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Start Core 360", "url": "https://startcore360.vercel.app/", "logo": "https://startcore360.vercel.app/logo.png", "email": "start.core.360@gmail.com", "description": "Start Core 360 is a startup studio that plans, brands, builds and launches: branding, websites, e-commerce, content and ongoing growth support.", "sameAs": ["https://linkedin.com/company/startcore-360", "https://twitter.com/startcore360", "https://instagram.com/startcore.360"]}
+    </script>
+
+    <script>
+      // Apply the saved theme, or the device setting, before the page paints
+      (function () {
+        var saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+
+    <title>Start Core 360 | Startup branding, websites and launch</title>
   </head>
   <body>
-    <main id="root"></main>
+    <div id="root"></div>
+    <noscript>
+      <h1>Start Core 360</h1>
+      <p>Startup branding, websites and launch. Please turn on JavaScript, or email start.core.360@gmail.com.</p>
+    </noscript>
 
     <script type="module" src="/src/main.jsx"></script>
   </body>

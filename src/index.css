@@ -1,1 +1,272 @@
 @import "tailwindcss";
+@source not "../archive";
+
+/*
+  Brand colours, taken from the logo: black, white and one warm yellow.
+  Every component uses these scales, so change them here.
+*/
+@theme {
+  --color-slate-50: #fafaf8;
+  --color-slate-100: #f3f3f0;
+  --color-slate-200: #e5e5e0;
+  --color-slate-300: #cfcfc8;
+  --color-slate-400: #74746d;
+  --color-slate-500: #6e6e68;
+  --color-slate-600: #4d4d48;
+  --color-slate-700: #333330;
+  --color-slate-800: #1f1f1d;
+  --color-slate-900: #111110;
+  --color-slate-950: #050505;
+  --color-yellow-50: #fffbea;
+  --color-yellow-100: #fff3c2;
+  --color-yellow-200: #ffeb99;
+  --color-yellow-300: #ffe272;
+  --color-yellow-400: #ffd94f;
+  --color-yellow-500: #f7c92b;
+  --color-yellow-600: #8f6b00;
+  --color-yellow-700: #755700;
+  --color-amber-50: #fffbea;
+  --color-amber-100: #fff3c2;
+  --color-amber-200: #ffeb99;
+  --color-amber-300: #ffe272;
+  --color-amber-400: #ffd94f;
+  --color-amber-500: #f7c92b;
+  --color-amber-600: #8f6b00;
+  --color-amber-700: #755700;
+}
+
+/* Dark theme: the neutral scale turned over. Components keep their classes. */
+html.dark {
+  color-scheme: dark;
+
+  --color-white: #141413;
+  --color-slate-50: #1b1b1a;
+  --color-slate-100: #232322;
+  --color-slate-200: #31312f;
+  --color-slate-300: #4a4a46;
+  --color-slate-400: #8f8f88;
+  --color-slate-500: #a6a69f;
+  --color-slate-600: #c2c2bb;
+  --color-slate-700: #dcdcd6;
+  --color-slate-800: #e9e9e4;
+  --color-slate-900: #f5f5f0;
+  --color-slate-950: #ffffff;
+
+  --color-yellow-50: #1c190e;
+  --color-yellow-100: #35290a;
+  --color-yellow-200: #4f3d0a;
+  --color-yellow-600: #ffd94f;
+  --color-yellow-700: #ffd94f;
+  --color-amber-50: #1c190e;
+  --color-amber-100: #35290a;
+  --color-amber-200: #4f3d0a;
+
+  --color-red-50: #2a1620;
+  --color-red-200: #7f2f3b;
+  --color-red-300: #a33c49;
+  --color-red-800: #fecaca;
+}
+
+/* Areas that are black in both themes keep the light theme values */
+html.dark .keep-colors {
+  --color-white: #fff;
+  --color-slate-50: #fafaf8;
+  --color-slate-100: #f3f3f0;
+  --color-slate-200: #e5e5e0;
+  --color-slate-300: #cfcfc8;
+  --color-slate-400: #9c9c95;
+  --color-slate-500: #6e6e68;
+  --color-slate-600: #4d4d48;
+  --color-slate-700: #333330;
+  --color-slate-800: #1f1f1d;
+  --color-slate-900: #111110;
+  --color-slate-950: #050505;
+}
+
+/* Headline accent: solid gold on light, logo yellow on dark */
+.accent-word {
+  color: #b58900;
+}
+
+html.dark .accent-word {
+  color: #ffd94f;
+}
+
+/* Page background: faint yellow light on a fixed layer, so scrolling stays smooth */
+:root {
+  --glow-strong: rgb(255 217 79 / 0.2);
+  --glow-soft: rgb(255 217 79 / 0.1);
+}
+
+html.dark {
+  --glow-strong: rgb(255 217 79 / 0.12);
+  --glow-soft: rgb(255 217 79 / 0.06);
+}
+
+html.dark body {
+  background-color: #0a0a0a;
+  color: var(--color-slate-900);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(38% 34% at 12% 14%, var(--glow-strong), transparent 70%),
+    radial-gradient(40% 38% at 90% 24%, var(--glow-soft), transparent 70%),
+    radial-gradient(42% 40% at 72% 90%, var(--glow-soft), transparent 70%);
+}
+
+/* Fine box grid over the page glow, fading towards the edges */
+:root {
+  --grid-line: rgb(17 17 16 / 0.075);
+}
+
+html.dark {
+  --grid-line: rgb(255 255 255 / 0.065);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 100% 90% at 50% 40%, black 35%, transparent);
+}
+
+/* The same boxes in yellow, shown only around the mouse (GridSpotlight.jsx) */
+.grid-spotlight {
+  --x: -999px;
+  --y: -999px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#b58900 1px, transparent 1px),
+    linear-gradient(90deg, #b58900 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(220px circle at var(--x) var(--y), black, transparent);
+}
+
+html.dark .grid-spotlight {
+  background-image:
+    linear-gradient(#ffd94f 1px, transparent 1px),
+    linear-gradient(90deg, #ffd94f 1px, transparent 1px);
+}
+
+/* Hero: movement on what is already there, in the theme yellow only */
+.hero-letter {
+  display: inline-block;
+  animation: hero-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+/* "360° Support": one solid colour */
+.hero-flow {
+  color: #b58900;
+}
+html.dark .hero-flow {
+  color: #ffd94f;
+}
+/* Earlier moving gradient, kept for reference:
+.hero-flow {
+  background: linear-gradient(90deg, #b58900, #eab308, #8a6800, #b58900);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-flow 6s linear infinite;
+}
+html.dark .hero-flow {
+  background-image: linear-gradient(90deg, #ffd94f, #fff3c4, #eab308, #ffd94f);
+}
+*/
+.hero-float {
+  animation: hero-float 3s ease-in-out infinite;
+}
+.hero-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 217 79 / 0.5) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: hero-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(6deg);
+  }
+}
+@keyframes hero-flow {
+  to {
+    background-position: -300% 0;
+  }
+}
+@keyframes hero-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes hero-shine {
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter,
+  .hero-flow,
+  .hero-float,
+  .hero-shine::after {
+    animation: none;
+  }
+}
+
+/* Small shapes drifting at the edges of sections */
+.shape-float {
+  animation: shape-float 6s ease-in-out infinite;
+}
+@keyframes shape-float {
+  50% {
+    transform: translateY(-14px) rotate(20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape-float {
+    animation: none;
+  }
+}
+
+/* Let the graphics processor handle the looping movement */
+.shape-float,
+.hero-float,
+.hero-shine::after {
+  will-change: transform;
+}
+
+/* Cards that let the large word behind them show through faintly */
+.glass-card {
+  background-color: color-mix(in srgb, var(--color-white) 72%, transparent);
+}
+
+/* The large background words: deeper gold on white so they can be seen */
+.parallax-word {
+  color: #b58900;
+  opacity: 0.28;
+}
+html.dark .parallax-word {
+  color: #f7c92b;
+  opacity: 0.09;
+}

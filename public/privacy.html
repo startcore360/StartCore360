@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy | Start Core 360</title>
+    <link rel="canonical" href="https://startcore360.vercel.app/privacy.html" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="description" content="What Start Core 360 collects through its contact form and chat, and how it is used." />
+    <style>
+      body {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+        font: 16px/1.6 system-ui, sans-serif;
+        color: #0f172a;
+      }
+      h1 { line-height: 1.2; }
+      h2 { margin-top: 32px; font-size: 1.15rem; }
+      a { color: #0f172a; }
+      html.dark { color-scheme: dark; }
+      html.dark body { background: #0f172a; color: #f1f5f9; }
+      html.dark a { color: #facc15; }
+    </style>
+    <script>
+      (function () {
+        var saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/">&larr; Back to Start Core 360</a></p>
+    <h1>Privacy Policy</h1>
+    <h2>What we collect</h2>
+    <p>We collect only what you choose to send us.</p>
+    <ul>
+      <li>
+        <strong>Contact form:</strong> your reason for getting in touch, your
+        name and email address, and, if you give them, your company name,
+        startup stage or goal, services of interest and message.
+      </li>
+      <li>
+        <strong>Chat assistant:</strong> if you submit your details there, your
+        name, email address, phone number and note, if given, together with the
+        conversation from that chat.
+      </li>
+    </ul>
+
+    <h2>How we use it</h2>
+    <p>We use these details to read and reply to your enquiry.</p>
+
+    <h2>Services that handle your data</h2>
+    <ul>
+      <li>
+        <strong>EmailJS</strong> delivers your form or chat details to us by
+        email.
+      </li>
+      <li>
+        <strong>Our hosting provider</strong> receives technical information,
+        such as your IP address, when you load the site.
+      </li>
+    </ul>
+    <p>
+      The site itself does not set cookies or use analytics. If you switch
+      between light and dark, your browser saves that choice on your device.
+      It also saves the time you last sent a message, to limit repeat sending.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>
+      We keep enquiries for as long as we need them to respond and follow up.
+      You can ask us to delete yours at any time.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      To see, correct or delete the details you sent us, email
+      <a href="mailto:start.core.360@gmail.com">start.core.360@gmail.com</a>.
+    </p>
+  </body>
+</html>
