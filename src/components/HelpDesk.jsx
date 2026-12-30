@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Loader2, RotateCcw, ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import logo from "../assets/Logo/logo.webp";
 import { sentRecently, markSent } from "../spamGuard";
 import { sendEmail } from "../sendEmail";
@@ -80,6 +80,33 @@ const HelpDesk = () => {
   const trapRef = useRef(null);
 
   const add = (entry) => setMessages((m) => [...m, entry]);
+
+  // Tuck the chat button away while the visitor scrolls, and bring it back
+  // once they have been still for a moment. It stays while the chat is open,
+  // and always stays put for visitors who have asked for reduced motion.
+  const reduceMotion = useReducedMotion();
+  const [tucked, setTucked] = useState(false);
+  const [buttonFocused, setButtonFocused] = useState(false);
+  useEffect(() => {
+    if (reduceMotion) {
+      setTucked(false);
+      return undefined;
+    }
+    let idle;
+    const onMove = () => {
+      setTucked(true);
+      clearTimeout(idle);
+      idle = setTimeout(() => setTucked(false), 1200);
+    };
+    window.addEventListener("scroll", onMove, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: true });
+    return () => {
+      clearTimeout(idle);
+      window.removeEventListener("scroll", onMove);
+      window.removeEventListener("touchmove", onMove);
+    };
+  }, [reduceMotion]);
+  const hideButton = tucked && !open && !buttonFocused;
 
   // Keep the newest message in view without scrolling the page itself
   useEffect(() => {
@@ -254,11 +281,20 @@ ${conversationHistory}
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close chat" : "Open chat"}
         aria-expanded={open}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#ffd94f] text-[#111110] flex items-center justify-center shadow-xl cursor-pointer focus-visible:ring-4 focus-visible:ring-yellow-400/50"
+        onFocus={() => setButtonFocused(true)}
+        onBlur={() => setButtonFocused(false)}
+        className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#ffd94f] text-[#111110] flex items-center justify-center shadow-xl cursor-pointer focus-visible:ring-4 focus-visible:ring-yellow-400/50 ${
+          hideButton ? "pointer-events-none" : ""
+        }`}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
+        animate={
+          hideButton
+            ? { scale: 0.6, opacity: 0, y: 24 }
+            : { scale: 1, opacity: 1, y: 0 }
+        }
+        transition={{ type: "spring", stiffness: 320, damping: 26 }}
       >
         {open ? (
           <X className="w-6 h-6" aria-hidden="true" />

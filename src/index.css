@@ -92,6 +92,15 @@ html.dark .accent-word {
   color: #ffd94f;
 }
 
+/* Navbar scroll trail: soft grey on light, soft gold on dark */
+.nav-trail {
+  stroke: #475569;
+}
+
+html.dark .nav-trail {
+  stroke: #fcd34d;
+}
+
 /* Page background: faint yellow light on a fixed layer, so scrolling stays smooth */
 :root {
   --glow-strong: rgb(255 217 79 / 0.2);

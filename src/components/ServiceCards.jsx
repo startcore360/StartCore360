@@ -1,6 +1,6 @@
 import { Palette, Globe, Megaphone, TrendingUp, Check } from "lucide-react";
 import { SERVICES } from "./services";
-import { Drift } from "../design-system/Parallax";
+import { Drift, Rise } from "../design-system/Parallax";
 
 const CARDS = [
   {
@@ -38,7 +38,11 @@ const askAbout = (service) => {
   setTimeout(goToContact, 150);
 };
 
-/* All four services side by side. The two columns drift at different speeds on scroll. */
+/*
+  All four services side by side. Each card rises into place as it arrives,
+  and the two columns then drift at clearly different speeds, the left a
+  little slower than the page and the right a little faster.
+*/
 const ServiceCards = () => (
   <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16">
     <div className="grid md:grid-cols-2 gap-x-6 gap-y-14">
@@ -46,7 +50,8 @@ const ServiceCards = () => (
         const Icon = card.icon;
 
         return (
-          <Drift key={card.id} distance={i % 2 ? 24 : 6} reserve={false} className="[&>div]:h-full">
+          <Rise key={card.id} index={Math.floor(i / 2)} className="h-full">
+          <Drift distance={i % 2 ? 44 : -18} reserve={false} className="h-full [&>div]:h-full">
             <section
               id={card.id}
               aria-labelledby={`${card.id}-title`}
@@ -77,6 +82,7 @@ const ServiceCards = () => (
               </button>
             </section>
           </Drift>
+          </Rise>
         );
       })}
     </div>

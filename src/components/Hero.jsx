@@ -39,8 +39,15 @@ function Hero() {
   // Layers move at different speeds as the page scrolls away from the hero
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
+  // The same soft spring as the other parallax, so the drift glides
+  const smoothScrollY = useSpring(scrollY, {
+    stiffness: 110,
+    damping: 28,
+    mass: 0.4,
+    restDelta: 0.5,
+  });
   const layer = (shift) => [0, reduceMotion ? 0 : shift];
-  const contentY = useTransform(scrollY, [0, 900], layer(90));
+  const contentY = useTransform(smoothScrollY, [0, 900], layer(90));
 
   // -0.5 to 0.5 across the screen, eased so the movement feels weighted
   const pointerX = useSpring(useMotionValue(0), { stiffness: 80, damping: 20 });

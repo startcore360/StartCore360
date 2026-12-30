@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Shapes from "../design-system/Shapes";
-import { Watermark, Rise } from "../design-system/Parallax";
+import { Watermark, Rise, Drift } from "../design-system/Parallax";
 import { Lightbulb, Store, Rocket } from "lucide-react";
 import ServiceCards from "./ServiceCards";
 
@@ -31,7 +31,11 @@ const PageHero = () => {
     <section
       className="pt-20 pb-10 px-6 sm:px-8 relative overflow-hidden"
     >
+      {/* Floating shapes on two depths behind the heading */}
+      <Shapes />
 
+      {/* The heading scrolls a little slower than the page, so it sits deeper */}
+      <Drift distance={-40} reserve={false} className="relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -68,6 +72,7 @@ const PageHero = () => {
           from day one.
         </motion.p>
       </motion.div>
+      </Drift>
     </section>
   );
 };
