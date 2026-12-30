@@ -35,6 +35,75 @@
   --color-amber-700: #755700;
 }
 
+/*
+  The site's own scrollbar: a slim rounded pill on a clear track, no arrow
+  buttons. Soft grey on light, soft gold on dark; it thickens a little and
+  turns gold when the pointer is on it, and deepens while dragged.
+*/
+html {
+  --scroll-thumb: rgb(15 23 42 / 0.1);
+  --scroll-thumb-hover: #e0b400;
+  --scroll-thumb-active: #c99f00;
+}
+
+html.dark {
+  --scroll-thumb: rgb(255 217 79 / 0.14);
+  --scroll-thumb-hover: #ffd94f;
+  --scroll-thumb-active: #ffe272;
+}
+
+/* Chrome, Edge, Safari: fully drawn here, so Windows adds no arrows */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  background-color: var(--scroll-thumb);
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 3px;
+  background-color: var(--scroll-thumb-hover);
+}
+::-webkit-scrollbar-thumb:active {
+  border-width: 3px;
+  background-color: var(--scroll-thumb-active);
+}
+
+/*
+  Firefox only. In Chrome and Edge these properties would replace the rules
+  above with the system scrollbar, arrows included, so they stay out there.
+*/
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}
+
+/*
+  Theme switch: the new theme grows over the old in a circle (ThemeToggle
+  drives it), so turn off the browser's default cross-fade
+*/
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Dark theme: the neutral scale turned over. Components keep their classes. */
 html.dark {
   color-scheme: dark;

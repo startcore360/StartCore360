@@ -95,6 +95,9 @@ const ScrollRing = ({ progress }) => {
   // With reduced motion it simply stays shown, with no fading in and out
   const reduceMotion = useReducedMotion();
   const activity = useMotionValue(reduceMotion ? 1 : 0);
+  // True while the welcome lap plays; the scroll trail waits for it, so a
+  // refresh that lands part way down the page still shows a clean lap
+  const introRunning = useRef(!reduceMotion);
   useEffect(() => {
     if (reduceMotion) {
       activity.set(1);
@@ -103,6 +106,7 @@ const ScrollRing = ({ progress }) => {
     let idle;
     let shown = false;
     const onScroll = () => {
+      if (introRunning.current) return;
       if (!shown) {
         shown = true;
         animate(activity, 1, { duration: 0.35, ease: "easeOut" });
@@ -121,6 +125,36 @@ const ScrollRing = ({ progress }) => {
   }, [activity, reduceMotion]);
 
   const opacity = useTransform([reveal, activity], ([a, b]) => a * b);
+
+  // Welcome lap: when the site opens, the trail runs once round the nav,
+  // top to bottom, then fades away. Skipped with reduced motion.
+  const introProgress = useMotionValue(0);
+  // Its fade follows the lap itself: in at the start, out as it closes
+  const introOpacity = useTransform(introProgress, [0, 0.06, 0.8, 1], [0, 1, 1, 0]);
+  const introPlayed = useRef(false);
+  // Only "has a size yet", so later resizes never interrupt the lap
+  const measured = size !== null;
+  useEffect(() => {
+    if (!measured || introPlayed.current || reduceMotion) return;
+    introPlayed.current = true;
+    const ease = [0.65, 0, 0.35, 1];
+    const runs = [
+      animate(introProgress, 1, {
+        delay: 0.5,
+        duration: 2.2,
+        ease,
+        onComplete: () => (introRunning.current = false),
+      }),
+    ];
+    return () => {
+      // Interrupted before it finished: reset, so it can play again cleanly
+      runs.forEach((run) => run.stop());
+      if (introProgress.get() < 1) {
+        introPlayed.current = false;
+        introProgress.set(0);
+      }
+    };
+  }, [measured, reduceMotion, introProgress]);
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -168,6 +202,20 @@ const ScrollRing = ({ progress }) => {
                 key={`${side}-${layer}`}
                 d={half(side)}
                 progress={progress}
+                layer={layer}
+              />
+            ))
+          )}
+        </motion.g>
+      )}
+      {size && !reduceMotion && (
+        <motion.g style={{ opacity: introOpacity }}>
+          {["left", "right"].map((side) =>
+            TRAIL_LAYERS.map((layer) => (
+              <RingLayer
+                key={`intro-${side}-${layer}`}
+                d={half(side)}
+                progress={introProgress}
                 layer={layer}
               />
             ))
