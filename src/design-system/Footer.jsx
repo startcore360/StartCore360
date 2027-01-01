@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import logo from "../assets/Logo/logo.webp";
+import logo from "../assets/Logo/logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
