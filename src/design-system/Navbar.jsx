@@ -15,7 +15,7 @@ import {
   useReducedMotion,
   animate,
 } from "framer-motion";
-import logo from "../assets/Logo/logo.webp";
+import logo from "../assets/Logo/logo.png";
 import ThemeToggle from "./ThemeToggle";
 
 /* A real button, so it works with a keyboard and screen readers */
